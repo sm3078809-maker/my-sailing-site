@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrontendStudio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --bg-elevated: #1a1a1a;
+            --fg: #fafafa;
+            --fg-muted: #a3a3a3;
+            --accent: #e63946;
+            --accent-light: #ff8fa3;
+            --accent-medium: #ff4d6d;
+            --accent-dark: #9d0208;
+            --card: #141414;
+            --border: #2a2a2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Syne', sans-serif; }
+
+        /* Background Effects */
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            overflow: hidden;
+        }
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 600px; height: 600px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            top: -200px; right: -200px;
+        }
+        .orb-2 {
+            width: 400px; height: 400px;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-medium) 100%);
+            bottom: -100px; left: -100px; animation-delay: -7s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.05); }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(230, 57, 70, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(230, 57, 70, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none; z-index: 1;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--fg);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Cards */
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent), var(--accent-dark));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 57, 70, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .icon-wrapper {
+            width: 80px; height: 80px;
+            background: rgba(230, 57, 70, 0.1);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .icon-wrapper {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-card:hover .icon-wrapper svg { stroke: white; }
+
+        /* Portfolio */
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            aspect-ratio: 4/3;
+            transition: all 0.4s ease;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        .portfolio-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(13, 13, 13, 0.95), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 32px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* Stats */
+        .stat-number {
+            font-size: clamp(40px, 6vw, 60px);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Nav */
+        .nav-link {
+            position: relative;
+            color: var(--fg-muted);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover { color: var(--fg); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Forms */
+        .form-input {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: var(--fg);
+            width: 100%;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
+        }
+
+        /* Marquee */
+        .marquee { overflow: hidden; white-space: nowrap; }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Floating illustration */
+        .floating-element { animation: floatIllustration 6s ease-in-out infinite; }
+        @keyframes floatIllustration {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .service-card { padding: 24px; }
+            .btn-primary, .btn-secondary { padding: 14px 24px; width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Backgrounds -->
+    <div class="gradient-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/30 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent-light)] to-[var(--accent-dark)] flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+                    </svg>
+                </div>
+                <span class="font-bold text-xl" style="font-family: 'Syne', sans-serif;">FrontendStudio</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="btn-primary">Let's Talk</a>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Open Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8">
+        <button id="closeMenuBtn" class="absolute top-6 right-6 p-2" aria-label="Close Menu">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <a href="#services" class="text-3xl font-bold mobile-link">Services</a>
+        <a href="#work" class="text-3xl font-bold mobile-link">Work</a>
+        <a href="#about" class="text-3xl font-bold mobile-link">About</a>
+        <a href="#contact" class="text-3xl font-bold mobile-link">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 z-10">
+        <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="fade-in mb-6">
+                    <span class="inline-block px-4 py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-medium border border-[var(--accent)]/20">
+                        Available for New Projects
+                    </span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 fade-in">
+                    Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-light)] via-[var(--accent)] to-[var(--accent-dark)]">Digital</span><br>Experiences
+                </h1>
+                
+                <p class="text-xl text-[var(--fg-muted)] mb-8 max-w-lg fade-in">
+                    I design and build stunning front-end experiences that captivate users and elevate brands. Every pixel matters.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mb-12 fade-in">
+                    <a href="#work" class="btn-primary">View My Work</a>
+                    <a href="#contact" class="btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        Contact Me
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-8 fade-in">
+                    <div>
+                        <div class="stat-number">50+</div>
+                        <div class="text-[var(--fg-muted)] text-sm">Projects Done</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">30+</div>
+                        <div class="text-[var(--fg-muted)] text-sm">Happy Clients</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">5+</div>
+                        <div class="text-[var(--fg-muted)] text-sm">Years Exp.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration -->
+            <div class="fade-in hidden lg:block">
+                <svg viewBox="0 0 500 500" class="w-full max-w-lg mx-auto">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff8fa3;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#9d0208;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <g class="floating-element">
+                        <!-- Monitor -->
+                        <rect x="100" y="100" width="300" height="200" rx="15" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="3"/>
+                        <rect x="115" y="115" width="270" height="155" rx="8" fill="#0d0d0d"/>
+                        
+                        <!-- Code Lines -->
+                        <rect x="130" y="135" width="80" height="8" rx="4" fill="url(#grad1)" opacity="0.8"/>
+                        <rect x="220" y="135" width="60" height="8" rx="4" fill="#ff8fa3" opacity="0.5"/>
+                        <rect x="130" y="160" width="120" height="8" rx="4" fill="#ff4d6d" opacity="0.6"/>
+                        <rect x="130" y="185" width="60" height="8" rx="4" fill="#e63946" opacity="0.7"/>
+                        <rect x="200" y="185" width="100" height="8" rx="4" fill="url(#grad1)" opacity="0.5"/>
+                        <rect x="130" y="210" width="90" height="8" rx="4" fill="#ff8fa3" opacity="0.6"/>
+                        <rect x="130" y="235" width="50" height="8" rx="4" fill="url(#grad1)" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Stand -->
+                    <rect x="220" y="300" width="60" height="30" fill="#2a2a2a"/>
+                    <rect x="180" y="330" width="140" height="15" rx="5" fill="#2a2a2a"/>
+                    
+                    <!-- Decorative Floats -->
+                    <circle cx="420" cy="150" r="30" fill="rgba(230,57,70,0.2)" class="floating-element" style="animation-delay: -1s"/>
+                    <rect x="50" y="180" width="50" height="50" rx="10" fill="rgba(255,143,163,0.2)" transform="rotate(15 75 205)" class="floating-element" style="animation-delay: -2s"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--fg-muted)]">
+            <span class="text-sm">Scroll</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-bounce">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="relative z-10 py-8 border-y border-[var(--border)] bg-[var(--card)]/50 backdrop-blur-sm">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="inline-flex items-center gap-8 text-2xl font-bold text-[var(--fg-muted)]/30">
+                    <span>Front-End Development</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>UI/UX Design</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>Responsive Design</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>Web Animations</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <!-- Duplicate for seamless loop -->
+                    <span>Front-End Development</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>UI/UX Design</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>Responsive Design</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <span>Web Animations</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative z-10 py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[var(--accent)] font-medium mb-4 block fade-in">What I Offer</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Services</h2>
+                <p class="text-[var(--fg-muted)] max-w-2xl mx-auto text-lg fade-in">
+                    Transforming ideas into pixel-perfect digital experiences.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                            <path d="M9 21V9"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Website Design</h3>
+                    <p class="text-[var(--fg-muted)]">Custom, eye-catching website designs that capture your brand essence.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-[var(--fg-muted)]">User-centered interfaces designed for seamless experiences.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Development</h3>
+                    <p class="text-[var(--fg-muted)]">Clean, performant code bringing designs to life.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2"/>
+                            <line x1="12" y1="18" x2="12" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Responsive Design</h3>
+                    <p class="text-[var(--fg-muted)]">Pixel-perfect layouts that adapt across all devices.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Fast Delivery</h3>
+                    <p class="text-[var(--fg-muted)]">Quick turnaround times without compromising quality.</p>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="icon-wrapper">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interactions</h3>
+                    <p class="text-[var(--fg-muted)]">Engaging animations that make your website memorable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="relative z-10 py-32 bg-[var(--card)]/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[var(--accent)] font-medium mb-4 block fade-in">Portfolio</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Selected Work</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="portfolio-item fade-in">
+                    <div class="w-full h-full bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent-dark)]/20 flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Web Design</span>
+                        <h3 class="text-2xl font-bold mb-2">SaaS Dashboard</h3>
+                        <p class="text-[var(--fg-muted)]">Analytics platform with real-time data visualization</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <div class="w-full h-full bg-gradient-to-br from-[var(--accent-light)]/20 to-[var(--accent)]/20 flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="1.5" opacity="0.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Landing Page</span>
+                        <h3 class="text-2xl font-bold mb-2">Email Service</h3>
+                        <p class="text-[var(--fg-muted)]">Modern email marketing platform landing page</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <div class="w-full h-full bg-gradient-to-br from-[var(--accent-dark)]/20 to-[var(--accent-medium)]/20 flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent-medium)" stroke-width="1.5" opacity="0.5">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="text-[var(--accent)] text-sm font-medium mb-2">E-Commerce</span>
+                        <h3 class="text-2xl font-bold mb-2">Furniture Store</h3>
+                        <p class="text-[var(--fg-muted)]">Minimalist furniture e-commerce experience</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item fade-in">
+                    <div class="w-full h-full bg-gradient-to-br from-[var(--accent)]/10 to-[var(--accent-light)]/20 flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Branding</span>
+                        <h3 class="text-2xl font-bold mb-2">Creative Agency</h3>
+                        <p class="text-[var(--fg-muted)]">Full brand identity and web presence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <svg viewBox="0 0 400 400" class="w-full max-w-md mx-auto">
+                        <defs>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e63946;stop-opacity:0.2" />
+                                <stop offset="100%" style="stop-color:#9d0208;stop-opacity:0.1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="200" cy="200" r="180" fill="url(#grad2)"/>
+                        <g transform="translate(120, 100)" class="floating-element">
+                            <!-- Head -->
+                            <circle cx="80" cy="60" r="50" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="3"/>
+                            <!-- Face -->
+                            <circle cx="65" cy="55" r="5" fill="#e63946"/>
+                            <circle cx="95" cy="55" r="5" fill="#e63946"/>
+                            <path d="M65 75 Q80 85 95 75" stroke="#e63946" stroke-width="3" fill="none"/>
+                            <!-- Body -->
+                            <path d="M30 110 Q30 180 80 200 Q130 180 130 110" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="2"/>
+                            <!-- Laptop -->
+                            <rect x="40" y="150" width="80" height="50" rx="5" fill="#2a2a2a" stroke="#e63946" stroke-width="2"/>
+                            <rect x="45" y="155" width="70" height="35" rx="3" fill="#0d0d0d"/>
+                            <!-- Code Lines -->
+                            <rect x="50" y="162" width="30" height="4" rx="2" fill="#e63946"/>
+                            <rect x="50" y="172" width="50" height="4" rx="2" fill="#ff8fa3"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="text-[var(--accent)] font-medium mb-4 block fade-in">About Me</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Turning Vision Into Digital Reality</h2>
+                    <p class="text-[var(--fg-muted)] text-lg mb-6 fade-in">
+                        I'm a passionate front-end designer with over 5 years of experience crafting beautiful, functional websites. I believe great design is invisible — it just works.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8 fade-in">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-[var(--accent)]"></div>
+                            <span>HTML/CSS/JS</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-[var(--accent-light)]"></div>
+                            <span>React/Vue</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-[var(--accent-medium)]"></div>
+                            <span>Tailwind CSS</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-[var(--accent-dark)]"></div>
+                            <span>Figma/Design</span>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <a href="#contact" class="btn-primary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative z-10 py-32 bg-[var(--card)]/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-[var(--accent)] font-medium mb-4 block fade-in">Get In Touch</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Let's Create Something Amazing</h2>
+                    <p class="text-[var(--fg-muted)] text-lg mb-8 fade-in">
+                        Ready to start your project? I'm here to help bring your vision to life.
+                    </p>
+
+                    <div class="space-y-6 fade-in">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-sm text-[var(--fg-muted)]">Email</div>
+                                <div class="font-medium">FrontEnd@Studio.design</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <form id="contactForm" class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-8">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="form-input" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea class="form-input h-32 resize-none" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-8 border-t border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-6 text-center text-[var(--fg-muted)] text-sm">
+            2026 FrontendStudio. Crafted with passion.
+        </div>
+    </footer>
+
+    <script>
+        // Initialization script
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Scroll Reveal Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 2. Mobile Menu Logic
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu(show) {
+                mobileMenu.style.display = show ? 'flex' : 'none';
+                document.body.style.overflow = show ? 'hidden' : 'auto';
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMenu(true));
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => toggleMenu(false));
+            mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+            // 3. Form Handling
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.textContent;
+                    
+                    btn.textContent = 'Sending...';
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+
+                    setTimeout(() => {
+                        btn.textContent = 'Message Sent!';
+                        btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                        
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.style.background = '';
+                            btn.disabled = false;
+                            btn.style.opacity = '1';
+                            form.reset();
+                        }, 2000);
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
