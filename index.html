@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>FrontendStudio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,29 +89,26 @@
             display: inline-block;
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             color: white;
-            padding: 16px 32px;
+            padding: 14px 28px;
             border-radius: 12px;
             font-weight: 600;
             text-decoration: none;
             border: none;
             cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
             font-family: 'Space Grotesk', sans-serif;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.3);
+            text-align: center;
+            font-size: 16px;
         }
         
         .btn-secondary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             background: transparent;
             color: var(--fg);
-            padding: 16px 32px;
+            padding: 14px 28px;
             border-radius: 12px;
             font-weight: 600;
             text-decoration: none;
@@ -119,10 +116,8 @@
             cursor: pointer;
             transition: all 0.3s ease;
             font-family: 'Space Grotesk', sans-serif;
-        }
-        .btn-secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent);
+            text-align: center;
+            font-size: 16px;
         }
 
         /* Cards */
@@ -130,7 +125,7 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 40px;
+            padding: 30px 24px;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             overflow: hidden;
@@ -142,26 +137,19 @@
             transform: scaleX(0); transform-origin: left;
             transition: transform 0.4s ease;
         }
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(230, 57, 70, 0.3);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-        }
         .service-card:hover::before { transform: scaleX(1); }
 
         .icon-wrapper {
-            width: 80px; height: 80px;
+            width: 70px;
+            height: 70px;
             background: rgba(230, 57, 70, 0.1);
-            border-radius: 20px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 24px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
             transition: all 0.3s ease;
         }
-        .service-card:hover .icon-wrapper {
-            background: linear-gradient(135deg, var(--accent-light), var(--accent));
-            transform: scale(1.1) rotate(5deg);
-        }
-        .service-card:hover .icon-wrapper svg { stroke: white; }
 
         /* Portfolio */
         .portfolio-item {
@@ -173,23 +161,24 @@
             aspect-ratio: 4/3;
             transition: all 0.4s ease;
         }
-        .portfolio-item:hover {
-            transform: scale(1.02);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-        }
         .portfolio-overlay {
             position: absolute; inset: 0;
             background: linear-gradient(to top, rgba(13, 13, 13, 0.95), transparent);
             display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 32px;
+            padding: 24px;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
         .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        @media (max-width: 768px) {
+            .portfolio-overlay { opacity: 1; background: linear-gradient(to top, rgba(13, 13, 13, 0.9), transparent); padding: 20px; }
+            .portfolio-overlay h3 { font-size: 1.25rem; }
+            .portfolio-overlay p { font-size: 0.875rem; }
+        }
 
         /* Stats */
         .stat-number {
-            font-size: clamp(40px, 6vw, 60px);
+            font-size: clamp(32px, 8vw, 60px);
             font-weight: 800;
             background: linear-gradient(135deg, var(--accent-light), var(--accent));
             -webkit-background-clip: text;
@@ -219,11 +208,12 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             color: var(--fg);
             width: 100%;
             font-family: 'Space Grotesk', sans-serif;
             transition: all 0.3s ease;
+            font-size: 16px;
         }
         .form-input:focus {
             outline: none;
@@ -249,10 +239,62 @@
             50% { transform: translateY(-20px); }
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .service-card { padding: 24px; }
+        /* Mobile Menu Animation */
+        .mobile-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+            font-family: 'Syne', sans-serif;
+        }
+        .mobile-link:hover { color: var(--accent); transform: scale(1.05); }
+
+        /* Extra Mobile Fixes */
+        @media (max-width: 480px) {
+            .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 14px; width: 100%; justify-content: center; }
+            .service-card { padding: 20px; }
+            .icon-wrapper { width: 55px; height: 55px; }
+            .icon-wrapper svg { width: 28px; height: 28px; }
+            .stat-number { font-size: 28px; }
+            .px-6 { padding-left: 20px; padding-right: 20px; }
+            section { padding-top: 60px !important; padding-bottom: 60px !important; }
+            h1 { font-size: 2.5rem !important; }
+            h2 { font-size: 1.75rem !important; }
+            .text-lg { font-size: 1rem !important; }
+            .gap-8 { gap: 20px !important; }
+            .grid-cols-3 { gap: 16px !important; }
+            .marquee-content span { font-size: 1rem !important; gap: 12px !important; }
+            .rounded-3xl { padding: 20px !important; }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
             .btn-primary, .btn-secondary { padding: 14px 24px; width: 100%; justify-content: center; }
+            .service-card { padding: 24px; }
+            h1 { font-size: 3rem !important; }
+            h2 { font-size: 2rem !important; }
+            section { padding-top: 80px !important; padding-bottom: 80px !important; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .btn-primary, .btn-secondary { padding: 14px 28px; }
+            h1 { font-size: 4rem !important; }
+        }
+
+        /* Better touch targets for mobile */
+        @media (max-width: 768px) {
+            button, a, .nav-link, .mobile-link, .btn-primary, .btn-secondary {
+                min-height: 44px;
+            }
+            input, textarea, button {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Prevent zoom on input focus for iOS */
+        @media (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
         }
     </style>
 </head>
@@ -266,17 +308,17 @@
 
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/30 border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent-light)] to-[var(--accent-dark)] flex items-center justify-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[var(--accent-light)] to-[var(--accent-dark)] flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" class="sm:w-5 sm:h-5">
                         <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
                     </svg>
                 </div>
-                <span class="font-bold text-xl" style="font-family: 'Syne', sans-serif;">FrontendStudio</span>
+                <span class="font-bold text-lg sm:text-xl" style="font-family: 'Syne', sans-serif;">FrontendStudio</span>
             </a>
             
-            <div class="hidden md:flex items-center gap-8">
+            <div class="hidden md:flex items-center gap-6 lg:gap-8">
                 <a href="#services" class="nav-link">Services</a>
                 <a href="#work" class="nav-link">Work</a>
                 <a href="#about" class="nav-link">About</a>
@@ -294,41 +336,41 @@
     </nav>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8">
-        <button id="closeMenuBtn" class="absolute top-6 right-6 p-2" aria-label="Close Menu">
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-6">
+        <button id="closeMenuBtn" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2" aria-label="Close Menu">
+             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="18" y1="6" x2="6" y2="18"/>
                 <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
         </button>
-        <a href="#services" class="text-3xl font-bold mobile-link">Services</a>
-        <a href="#work" class="text-3xl font-bold mobile-link">Work</a>
-        <a href="#about" class="text-3xl font-bold mobile-link">About</a>
-        <a href="#contact" class="text-3xl font-bold mobile-link">Contact</a>
+        <a href="#services" class="text-2xl sm:text-3xl font-bold mobile-link">Services</a>
+        <a href="#work" class="text-2xl sm:text-3xl font-bold mobile-link">Work</a>
+        <a href="#about" class="text-2xl sm:text-3xl font-bold mobile-link">About</a>
+        <a href="#contact" class="text-2xl sm:text-3xl font-bold mobile-link">Contact</a>
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center pt-20 z-10">
-        <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
+    <section class="relative min-h-screen flex items-center pt-16 sm:pt-20 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
-                <div class="fade-in mb-6">
-                    <span class="inline-block px-4 py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-medium border border-[var(--accent)]/20">
+                <div class="fade-in mb-4 sm:mb-6">
+                    <span class="inline-block px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-xs sm:text-sm font-medium border border-[var(--accent)]/20">
                         Available for New Projects
                     </span>
                 </div>
                 
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 fade-in">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 sm:mb-6 fade-in">
                     Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-light)] via-[var(--accent)] to-[var(--accent-dark)]">Digital</span><br>Experiences
                 </h1>
                 
-                <p class="text-xl text-[var(--fg-muted)] mb-8 max-w-lg fade-in">
+                <p class="text-base sm:text-lg md:text-xl text-[var(--fg-muted)] mb-6 sm:mb-8 max-w-lg fade-in">
                     I design and build stunning front-end experiences that captivate users and elevate brands. Every pixel matters.
                 </p>
 
-                <div class="flex flex-wrap gap-4 mb-12 fade-in">
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-12 fade-in">
                     <a href="#work" class="btn-primary">View My Work</a>
                     <a href="#contact" class="btn-secondary">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                             <polyline points="22,6 12,13 2,6"/>
                         </svg>
@@ -336,38 +378,34 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-3 gap-8 fade-in">
+                <div class="grid grid-cols-3 gap-4 sm:gap-6 md:gap-8 fade-in">
                     <div>
                         <div class="stat-number">50+</div>
-                        <div class="text-[var(--fg-muted)] text-sm">Projects Done</div>
+                        <div class="text-[var(--fg-muted)] text-xs sm:text-sm">Projects Done</div>
                     </div>
                     <div>
                         <div class="stat-number">30+</div>
-                        <div class="text-[var(--fg-muted)] text-sm">Happy Clients</div>
+                        <div class="text-[var(--fg-muted)] text-xs sm:text-sm">Happy Clients</div>
                     </div>
                     <div>
                         <div class="stat-number">5+</div>
-                        <div class="text-[var(--fg-muted)] text-sm">Years Exp.</div>
+                        <div class="text-[var(--fg-muted)] text-xs sm:text-sm">Years Exp.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Illustration -->
-            <div class="fade-in hidden lg:block">
-                <svg viewBox="0 0 500 500" class="w-full max-w-lg mx-auto">
+            <!-- Illustration - Hidden on mobile, shows on tablet/desktop -->
+            <div class="fade-in hidden md:block">
+                <svg viewBox="0 0 500 500" class="w-full max-w-md lg:max-w-lg mx-auto">
                     <defs>
                         <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" style="stop-color:#ff8fa3;stop-opacity:1" />
                             <stop offset="100%" style="stop-color:#9d0208;stop-opacity:1" />
                         </linearGradient>
                     </defs>
-                    
                     <g class="floating-element">
-                        <!-- Monitor -->
                         <rect x="100" y="100" width="300" height="200" rx="15" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="3"/>
                         <rect x="115" y="115" width="270" height="155" rx="8" fill="#0d0d0d"/>
-                        
-                        <!-- Code Lines -->
                         <rect x="130" y="135" width="80" height="8" rx="4" fill="url(#grad1)" opacity="0.8"/>
                         <rect x="220" y="135" width="60" height="8" rx="4" fill="#ff8fa3" opacity="0.5"/>
                         <rect x="130" y="160" width="120" height="8" rx="4" fill="#ff4d6d" opacity="0.6"/>
@@ -376,47 +414,42 @@
                         <rect x="130" y="210" width="90" height="8" rx="4" fill="#ff8fa3" opacity="0.6"/>
                         <rect x="130" y="235" width="50" height="8" rx="4" fill="url(#grad1)" opacity="0.5"/>
                     </g>
-                    
-                    <!-- Stand -->
                     <rect x="220" y="300" width="60" height="30" fill="#2a2a2a"/>
                     <rect x="180" y="330" width="140" height="15" rx="5" fill="#2a2a2a"/>
-                    
-                    <!-- Decorative Floats -->
                     <circle cx="420" cy="150" r="30" fill="rgba(230,57,70,0.2)" class="floating-element" style="animation-delay: -1s"/>
                     <rect x="50" y="180" width="50" height="50" rx="10" fill="rgba(255,143,163,0.2)" transform="rotate(15 75 205)" class="floating-element" style="animation-delay: -2s"/>
                 </svg>
             </div>
         </div>
 
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--fg-muted)]">
-            <span class="text-sm">Scroll</span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-bounce">
+        <!-- Scroll indicator - Hidden on mobile -->
+        <div class="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 sm:gap-2 text-[var(--fg-muted)] hidden sm:flex">
+            <span class="text-xs sm:text-sm">Scroll</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-bounce">
                 <path d="M12 5v14M5 12l7 7 7-7"/>
             </svg>
         </div>
     </section>
 
     <!-- Marquee -->
-    <section class="relative z-10 py-8 border-y border-[var(--border)] bg-[var(--card)]/50 backdrop-blur-sm">
+    <section class="relative z-10 py-4 sm:py-6 border-y border-[var(--border)] bg-[var(--card)]/50 backdrop-blur-sm">
         <div class="marquee">
             <div class="marquee-content">
-                <span class="inline-flex items-center gap-8 text-2xl font-bold text-[var(--fg-muted)]/30">
+                <span class="inline-flex items-center gap-4 sm:gap-6 text-base sm:text-xl md:text-2xl font-bold text-[var(--fg-muted)]/30">
                     <span>Front-End Development</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>UI/UX Design</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>Responsive Design</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>Web Animations</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
-                    <!-- Duplicate for seamless loop -->
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>Front-End Development</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>UI/UX Design</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>Responsive Design</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--accent)"><circle cx="12" cy="12" r="12"/></svg>
                     <span>Web Animations</span>
                 </span>
             </div>
@@ -424,149 +457,148 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="relative z-10 py-32">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <span class="text-[var(--accent)] font-medium mb-4 block fade-in">What I Offer</span>
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Services</h2>
-                <p class="text-[var(--fg-muted)] max-w-2xl mx-auto text-lg fade-in">
+    <section id="services" class="relative z-10 py-16 sm:py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <span class="text-[var(--accent)] font-medium mb-2 sm:mb-4 block fade-in text-sm sm:text-base">What I Offer</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 fade-in">Services</h2>
+                <p class="text-[var(--fg-muted)] max-w-2xl mx-auto text-base sm:text-lg fade-in px-4">
                     Transforming ideas into pixel-perfect digital experiences.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <rect x="3" y="3" width="18" height="18" rx="2"/>
                             <path d="M3 9h18"/>
                             <path d="M9 21V9"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Website Design</h3>
-                    <p class="text-[var(--fg-muted)]">Custom, eye-catching website designs that capture your brand essence.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Website Design</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">Custom, eye-catching website designs that capture your brand essence.</p>
                 </div>
 
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <path d="M12 19l7-7 3 3-7 7-3-3z"/>
                             <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
-                    <p class="text-[var(--fg-muted)]">User-centered interfaces designed for seamless experiences.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">UI/UX Design</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">User-centered interfaces designed for seamless experiences.</p>
                 </div>
 
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <polyline points="16 18 22 12 16 6"/>
                             <polyline points="8 6 2 12 8 18"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Development</h3>
-                    <p class="text-[var(--fg-muted)]">Clean, performant code bringing designs to life.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Development</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">Clean, performant code bringing designs to life.</p>
                 </div>
 
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <rect x="5" y="2" width="14" height="20" rx="2"/>
                             <line x1="12" y1="18" x2="12" y2="18"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Responsive Design</h3>
-                    <p class="text-[var(--fg-muted)]">Pixel-perfect layouts that adapt across all devices.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Responsive Design</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">Pixel-perfect layouts that adapt across all devices.</p>
                 </div>
 
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M12 6v6l4 2"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Fast Delivery</h3>
-                    <p class="text-[var(--fg-muted)]">Quick turnaround times without compromising quality.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Fast Delivery</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">Quick turnaround times without compromising quality.</p>
                 </div>
 
                 <div class="service-card fade-in">
                     <div class="icon-wrapper">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
                             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Interactions</h3>
-                    <p class="text-[var(--fg-muted)]">Engaging animations that make your website memorable.</p>
+                    <h3 class="text-lg sm:text-xl font-bold mb-2">Interactions</h3>
+                    <p class="text-[var(--fg-muted)] text-sm sm:text-base">Engaging animations that make your website memorable.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Work Section -->
-    <section id="work" class="relative z-10 py-32 bg-[var(--card)]/30">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <span class="text-[var(--accent)] font-medium mb-4 block fade-in">Portfolio</span>
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Selected Work</h2>
+    <section id="work" class="relative z-10 py-16 sm:py-24 md:py-32 bg-[var(--card)]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <span class="text-[var(--accent)] font-medium mb-2 sm:mb-4 block fade-in text-sm sm:text-base">Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 fade-in">Selected Work</h2>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
                 <div class="portfolio-item fade-in">
                     <div class="w-full h-full bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent-dark)]/20 flex items-center justify-center">
-                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M2 12h20"/>
                             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                         </svg>
                     </div>
                     <div class="portfolio-overlay">
-                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Web Design</span>
-                        <h3 class="text-2xl font-bold mb-2">SaaS Dashboard</h3>
-                        <p class="text-[var(--fg-muted)]">Analytics platform with real-time data visualization</p>
+                        <span class="text-[var(--accent)] text-xs sm:text-sm font-medium mb-1 sm:mb-2">Web Design</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1">SaaS Dashboard</h3>
+                        <p class="text-[var(--fg-muted)] text-sm">Analytics platform with real-time data visualization</p>
                     </div>
                 </div>
 
                 <div class="portfolio-item fade-in">
                     <div class="w-full h-full bg-gradient-to-br from-[var(--accent-light)]/20 to-[var(--accent)]/20 flex items-center justify-center">
-                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="1.5" opacity="0.5">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="1.5" opacity="0.5">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                             <polyline points="22,6 12,13 2,6"/>
                         </svg>
                     </div>
                     <div class="portfolio-overlay">
-                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Landing Page</span>
-                        <h3 class="text-2xl font-bold mb-2">Email Service</h3>
-                        <p class="text-[var(--fg-muted)]">Modern email marketing platform landing page</p>
+                        <span class="text-[var(--accent)] text-xs sm:text-sm font-medium mb-1 sm:mb-2">Landing Page</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1">Email Service</h3>
+                        <p class="text-[var(--fg-muted)] text-sm">Modern email marketing platform landing page</p>
                     </div>
                 </div>
 
                 <div class="portfolio-item fade-in">
                     <div class="w-full h-full bg-gradient-to-br from-[var(--accent-dark)]/20 to-[var(--accent-medium)]/20 flex items-center justify-center">
-                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent-medium)" stroke-width="1.5" opacity="0.5">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent-medium)" stroke-width="1.5" opacity="0.5">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                             <polyline points="9 22 9 12 15 12 15 22"/>
                         </svg>
                     </div>
                     <div class="portfolio-overlay">
-                        <span class="text-[var(--accent)] text-sm font-medium mb-2">E-Commerce</span>
-                        <h3 class="text-2xl font-bold mb-2">Furniture Store</h3>
-                        <p class="text-[var(--fg-muted)]">Minimalist furniture e-commerce experience</p>
+                        <span class="text-[var(--accent)] text-xs sm:text-sm font-medium mb-1 sm:mb-2">E-Commerce</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1">Furniture Store</h3>
+                        <p class="text-[var(--fg-muted)] text-sm">Minimalist furniture e-commerce experience</p>
                     </div>
                 </div>
 
                 <div class="portfolio-item fade-in">
                     <div class="w-full h-full bg-gradient-to-br from-[var(--accent)]/10 to-[var(--accent-light)]/20 flex items-center justify-center">
-                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                         </svg>
                     </div>
                     <div class="portfolio-overlay">
-                        <span class="text-[var(--accent)] text-sm font-medium mb-2">Branding</span>
-                        <h3 class="text-2xl font-bold mb-2">Creative Agency</h3>
-                        <p class="text-[var(--fg-muted)]">Full brand identity and web presence</p>
+                        <span class="text-[var(--accent)] text-xs sm:text-sm font-medium mb-1 sm:mb-2">Branding</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-1">Creative Agency</h3>
+                        <p class="text-[var(--fg-muted)] text-sm">Full brand identity and web presence</p>
                     </div>
                 </div>
             </div>
@@ -574,11 +606,42 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="relative z-10 py-32">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="fade-in">
-                    <svg viewBox="0 0 400 400" class="w-full max-w-md mx-auto">
+    <section id="about" class="relative z-10 py-16 sm:py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="fade-in order-2 lg:order-1">
+                    <span class="text-[var(--accent)] font-medium mb-2 sm:mb-4 block text-sm sm:text-base">About Me</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">Turning Vision Into Digital Reality</h2>
+                    <p class="text-[var(--fg-muted)] text-base sm:text-lg mb-6">
+                        I'm a passionate front-end designer with over 5 years of experience crafting beautiful, functional websites. I believe great design is invisible — it just works.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[var(--accent)]"></div>
+                            <span class="text-sm sm:text-base">HTML/CSS/JS</span>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[var(--accent-light)]"></div>
+                            <span class="text-sm sm:text-base">React/Vue</span>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[var(--accent-medium)]"></div>
+                            <span class="text-sm sm:text-base">Tailwind CSS</span>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-[var(--accent-dark)]"></div>
+                            <span class="text-sm sm:text-base">Figma/Design</span>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <a href="#contact" class="btn-primary inline-block">Get In Touch</a>
+                    </div>
+                </div>
+
+                <div class="fade-in order-1 lg:order-2 mb-8 lg:mb-0">
+                    <svg viewBox="0 0 400 400" class="w-full max-w-sm md:max-w-md mx-auto">
                         <defs>
                             <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" style="stop-color:#e63946;stop-opacity:0.2" />
@@ -587,100 +650,64 @@
                         </defs>
                         <circle cx="200" cy="200" r="180" fill="url(#grad2)"/>
                         <g transform="translate(120, 100)" class="floating-element">
-                            <!-- Head -->
                             <circle cx="80" cy="60" r="50" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="3"/>
-                            <!-- Face -->
                             <circle cx="65" cy="55" r="5" fill="#e63946"/>
                             <circle cx="95" cy="55" r="5" fill="#e63946"/>
                             <path d="M65 75 Q80 85 95 75" stroke="#e63946" stroke-width="3" fill="none"/>
-                            <!-- Body -->
                             <path d="M30 110 Q30 180 80 200 Q130 180 130 110" fill="#1a1a1a" stroke="url(#grad1)" stroke-width="2"/>
-                            <!-- Laptop -->
                             <rect x="40" y="150" width="80" height="50" rx="5" fill="#2a2a2a" stroke="#e63946" stroke-width="2"/>
                             <rect x="45" y="155" width="70" height="35" rx="3" fill="#0d0d0d"/>
-                            <!-- Code Lines -->
                             <rect x="50" y="162" width="30" height="4" rx="2" fill="#e63946"/>
                             <rect x="50" y="172" width="50" height="4" rx="2" fill="#ff8fa3"/>
                         </g>
                     </svg>
-                </div>
-
-                <div>
-                    <span class="text-[var(--accent)] font-medium mb-4 block fade-in">About Me</span>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Turning Vision Into Digital Reality</h2>
-                    <p class="text-[var(--fg-muted)] text-lg mb-6 fade-in">
-                        I'm a passionate front-end designer with over 5 years of experience crafting beautiful, functional websites. I believe great design is invisible — it just works.
-                    </p>
-                    
-                    <div class="grid grid-cols-2 gap-4 mb-8 fade-in">
-                        <div class="flex items-center gap-3">
-                            <div class="w-3 h-3 rounded-full bg-[var(--accent)]"></div>
-                            <span>HTML/CSS/JS</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-3 h-3 rounded-full bg-[var(--accent-light)]"></div>
-                            <span>React/Vue</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-3 h-3 rounded-full bg-[var(--accent-medium)]"></div>
-                            <span>Tailwind CSS</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-3 h-3 rounded-full bg-[var(--accent-dark)]"></div>
-                            <span>Figma/Design</span>
-                        </div>
-                    </div>
-
-                    <div class="fade-in">
-                        <a href="#contact" class="btn-primary">Get In Touch</a>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="relative z-10 py-32 bg-[var(--card)]/30">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16">
+    <section id="contact" class="relative z-10 py-16 sm:py-24 md:py-32 bg-[var(--card)]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16">
                 <div>
-                    <span class="text-[var(--accent)] font-medium mb-4 block fade-in">Get In Touch</span>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Let's Create Something Amazing</h2>
-                    <p class="text-[var(--fg-muted)] text-lg mb-8 fade-in">
+                    <span class="text-[var(--accent)] font-medium mb-2 sm:mb-4 block fade-in text-sm sm:text-base">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 fade-in">Let's Create Something Amazing</h2>
+                    <p class="text-[var(--fg-muted)] text-base sm:text-lg mb-6 sm:mb-8 fade-in">
                         Ready to start your project? I'm here to help bring your vision to life.
                     </p>
 
-                    <div class="space-y-6 fade-in">
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                    <div class="space-y-4 sm:space-y-6 fade-in">
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" class="sm:w-5 sm:h-5">
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                                     <polyline points="22,6 12,13 2,6"/>
                                 </svg>
                             </div>
                             <div>
-                                <div class="text-sm text-[var(--fg-muted)]">Email</div>
-                                <div class="font-medium">FrontEnd@Studio.design</div>
+                                <div class="text-xs sm:text-sm text-[var(--fg-muted)]">Email</div>
+                                <div class="font-medium text-sm sm:text-base">FrontEnd@Studio.design</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="fade-in">
-                    <form id="contactForm" class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-8">
-                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <form id="contactForm" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8">
+                        <div class="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
                             <div>
-                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <label class="block text-sm font-medium mb-1 sm:mb-2">Name</label>
                                 <input type="text" class="form-input" placeholder="John Doe" required>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <label class="block text-sm font-medium mb-1 sm:mb-2">Email</label>
                                 <input type="email" class="form-input" placeholder="john@example.com" required>
                             </div>
                         </div>
-                        <div class="mb-6">
-                            <label class="block text-sm font-medium mb-2">Message</label>
-                            <textarea class="form-input h-32 resize-none" placeholder="Tell me about your project..." required></textarea>
+                        <div class="mb-4 sm:mb-6">
+                            <label class="block text-sm font-medium mb-1 sm:mb-2">Message</label>
+                            <textarea class="form-input h-28 sm:h-32 resize-none" placeholder="Tell me about your project..." required></textarea>
                         </div>
                         <button type="submit" class="btn-primary w-full">Send Message</button>
                     </form>
@@ -690,17 +717,15 @@
     </section>
 
     <!-- Footer -->
-    <footer class="relative z-10 py-8 border-t border-[var(--border)]">
-        <div class="max-w-7xl mx-auto px-6 text-center text-[var(--fg-muted)] text-sm">
+    <footer class="relative z-10 py-6 sm:py-8 border-t border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-[var(--fg-muted)] text-xs sm:text-sm">
             2026 FrontendStudio. Crafted with passion.
         </div>
     </footer>
 
     <script>
-        // Initialization script
         document.addEventListener('DOMContentLoaded', () => {
-            
-            // 1. Scroll Reveal Animation
+            // Scroll Reveal Animation
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -713,7 +738,7 @@
                 observer.observe(el);
             });
 
-            // 2. Mobile Menu Logic
+            // Mobile Menu
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const closeMenuBtn = document.getElementById('closeMenuBtn');
             const mobileMenu = document.getElementById('mobileMenu');
@@ -728,7 +753,7 @@
             if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => toggleMenu(false));
             mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
 
-            // 3. Form Handling
+            // Form Handling
             const form = document.getElementById('contactForm');
             if (form) {
                 form.addEventListener('submit', (e) => {
